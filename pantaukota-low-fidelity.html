@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>PantauKota Lo-Fi</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;display:flex;flex-direction:column;gap:24px}
+button,a{font:inherit;color:inherit;display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 16px;font-size:13px;font-weight:600;line-height:18px;white-space:pre-line;text-decoration:none;text-align:center}
+i,b,mark,small,strong,address{font-style:normal;text-decoration:none}
+small,p,address{font-size:12px;line-height:18px}
+img{display:block;max-width:100%}
+.pakai-ikon::before{content:"";width:16px;height:16px;flex:none;background-size:contain;background-repeat:no-repeat}
+.sampul-dokumen{display:flex;flex-direction:column;gap:8px;padding:32px 32px 0}
+.daftar-layar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 32px}
+.daftar-layar a{justify-content:flex-start;text-align:left}
+.penjelasan-halaman{display:flex;flex-direction:column;gap:6px;padding:56px 32px 0}
+.judul-penjelasan{font-size:22px;line-height:30px}
+.penjelasan-halaman p{font-size:14px;line-height:21px}
+.layar{display:grid;grid-template-columns:16px repeat(12,minmax(0,1fr)) 16px;column-gap:16px;row-gap:16px;align-content:start;align-items:start;min-height:900px;width:1440px}
+.layar>*{grid-column:2/14}
+.layar>.header-utama,.layar>.footer-utama{grid-column:1/-1}
+.header-utama{display:grid;grid-template-columns:36px auto 1fr auto auto auto 1fr auto;grid-template-rows:20px 16px;column-gap:12px;align-content:center;height:72px;padding:0 32px}
+.header-utama>*{grid-row:1/3;align-self:center}
+.logo-aplikasi{grid-column:1;width:36px;height:36px}
+.header-utama>.nama-aplikasi{grid-area:1/2;font-size:16px;line-height:20px}
+.header-utama>.nama-kota{grid-area:2/2;font-size:11px;line-height:16px}
+.menu-linimasa{grid-column:4}.menu-tren{grid-column:5}.menu-tata{grid-column:6}
+.header-utama>.tombol-utama{grid-column:8}
+.bagian-judul{display:flex;flex-wrap:wrap;column-gap:12px;row-gap:4px;align-items:center;padding-top:8px}
+.judul-halaman{font-size:28px;line-height:36px}
+.subjudul-halaman{font-size:14px;line-height:20px}
+.layar .bagian-judul{display:grid;grid-template-columns:1fr auto auto auto;grid-template-rows:36px 20px}
+.bagian-judul>*{grid-row:1/3}
+.bagian-judul>.judul-halaman{grid-area:1/1}.bagian-judul>.subjudul-halaman{grid-area:2/1}
+.chip-akun{grid-column:2;text-align:left;font-size:12px;line-height:16px}
+.bagian-judul>.tombol-kedua{grid-column:3}
+.tombol-tema{grid-column:4;width:40px;padding:0}
+.bar-filter{display:grid;grid-template-columns:1fr 280px 220px 200px;gap:12px}
+.bar-filter button{justify-content:space-between}
+.bar-filter .kolom-cari{justify-content:flex-start}
+.pilihan-filter.pakai-ikon::before{order:2}
+.layar>.judul-linimasa{grid-column:2/6;font-size:16px;line-height:40px}
+.layar>.tautan-reset{grid-column:4/7;justify-self:start}
+.layar>.jumlah-postingan{grid-column:7/8;justify-self:end;line-height:40px}
+.layar>.card-laporan{grid-column:2/8;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px 8px;padding:20px}
+.layar>.panel-peta{grid-column:8/14;grid-row:4/span 3;display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:relative}
+.avatar{display:grid;place-items:center;border-radius:50%;font-size:12px;width:40px;height:40px}
+.avatar-penulis{grid-area:1/1/3/2;width:40px;height:40px}
+.nama-penulis{grid-area:1/2/2/11;font-size:14px;align-self:end}
+.info-posting{grid-area:2/2/3/11}
+.label-dampak{grid-area:1/11/3/13;justify-self:end;align-self:start;padding:4px 10px;font-size:12px;font-weight:700}
+.card-laporan>.meta-laporan,.judul-laporan,.card-laporan>.deskripsi-laporan,.tag-laporan{grid-column:1/-1}
+.judul-laporan{font-size:17px;line-height:24px}
+.deskripsi-laporan{font-size:14px;line-height:22px}
+.foto-kiri,.foto-kanan{width:100%;height:auto}
+.foto-kiri{grid-column:1/7}.foto-kanan{grid-column:7/13}
+.ikon-lokasi{grid-area:8/1/9/-1;width:18px;height:18px;align-self:center}
+.lokasi-laporan{grid-area:8/1/9/-1;padding-left:26px}
+.tombol-fokus{grid-column:1/4}.tombol-detail{grid-column:6/13;justify-self:end}
+.gambar-peta{width:680px;height:580px}
+.tombol-lokasi,.tombol-lapisan{position:absolute;top:12px}
+.tombol-lokasi{right:244px}.tombol-lapisan{right:12px;width:220px}
+.info-titik{position:absolute;left:12px;top:532px;padding:6px 12px}
+.chip-wilayah,.chip-domain{min-height:32px;padding:4px 12px;font-size:12px}
+.chip-domain::before{content:"";width:10px;height:10px;border-radius:50%}
+.layar>.footer-utama{display:grid;grid-template-columns:1fr auto auto;gap:16px;align-items:center;padding:16px 32px}
+.layar>.kartu-keadaan,.layar>.menu-pilihan{display:flex;flex-direction:column;gap:12px;padding:20px;align-self:stretch}
+.layar>.setengah{grid-column:span 6}.layar>.setengah:nth-child(2n){grid-column:2/8}.layar>.setengah:nth-child(2n+1){grid-column:8/14}
+.layar>.seperempat{grid-column:span 3;gap:6px}
+.layar>.seperempat:nth-child(4n+1){grid-column:2/5}.layar>.seperempat:nth-child(4n+2){grid-column:5/8}.layar>.seperempat:nth-child(4n+3){grid-column:8/11}.layar>.seperempat:nth-child(4n){grid-column:11/14}
+.menu-pilihan button{justify-content:flex-start;text-align:left}
+.kerangka-muat{height:120px;display:grid;place-items:center}
+.teks-tengah{text-align:center}
+.banner-galat{padding:12px 16px}
+.judul-kartu{font-size:15px;line-height:22px}
+.subjudul-kartu{font-size:13px;line-height:20px}
+.teks-tebal{font-size:13px;line-height:20px}
+.teks-isi{font-size:14px;line-height:22px}
+.layar>.kartu-kpi{grid-column:span 3;display:flex;flex-direction:column;gap:4px;padding:16px}
+.layar>.kartu-kpi:nth-of-type(1){grid-column:2/5}.layar>.kartu-kpi:nth-of-type(2){grid-column:5/8}.layar>.kartu-kpi:nth-of-type(3){grid-column:8/11}.layar>.kartu-kpi:nth-of-type(4){grid-column:11/14}
+.angka-kpi{font-size:26px;line-height:32px}
+.layar>.card-distribusi{grid-column:2/9;align-self:stretch;display:grid;grid-template-columns:1fr auto;grid-auto-rows:max-content;gap:8px 12px;align-content:start;padding:20px}
+.card-distribusi>.judul-kartu,.card-distribusi>.teks-kecil,.jalur-bar,.isi-bar{grid-column:1/-1}
+.label-baris{grid-column:1}.nilai-baris{grid-column:2}
+.jalur-bar,.isi-bar{display:block;height:8px;border-radius:4px}
+.layar>.card-wilayah{grid-column:9/14;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:20px}
+.card-wilayah>*{grid-column:1/-1}
+.card-wilayah>.kotak-dampak{grid-column:span 1;white-space:pre-line;padding:8px 10px}
+.baris-wilayah{padding:6px 12px}
+.layar>.card-skema{display:grid;grid-template-columns:1fr auto auto;gap:8px 12px;padding:20px}
+.card-skema>.judul-kartu{grid-area:1/1}.card-skema>.teks-kecil{grid-area:2/1}.tombol-json{grid-area:1/2/3/3}.tombol-csv{grid-area:1/3/3/4}.card-skema>.kode-skema{grid-column:1/-1}
+.kode-skema{font:12px/20px monospace;padding:16px;white-space:pre-wrap}
+.layar>.card-tata{display:flex;flex-direction:column;gap:10px;padding:20px;align-self:stretch}
+.layar>.card-tata:nth-of-type(1){grid-column:2/6}.layar>.card-tata:nth-of-type(2){grid-column:6/10}.layar>.card-tata:nth-of-type(3){grid-column:10/14}
+.layar.latar-modal{align-content:center;padding:48px 0}
+.layar>.modal{justify-self:center;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 12px;padding:24px;position:relative;width:672px;align-content:start}
+.layar>.modal-lebar{width:768px}.layar>.modal-sempit{width:576px}.layar>.modal-profil{width:576px}
+.modal>*{grid-column:1/-1}
+.judul-modal{font-size:18px;line-height:26px;padding-right:40px}
+.modal>.tombol-tutup{position:absolute;right:12px;top:12px;width:36px;min-height:36px;padding:0}
+.modal>.kiri{grid-column:1/3}.modal>.kanan{grid-column:3/5}
+.kolom-input{display:flex;align-items:center;min-height:40px;padding:8px 12px;font-size:13px}
+.kolom-input.area{min-height:80px;align-items:flex-start}
+.modal>.input-url{grid-column:1/4}.modal>.tombol-tambah{grid-column:4}
+.modal>.foto-a,.modal>.hapus-a{grid-column:1}.modal>.foto-b,.modal>.hapus-b{grid-column:2}
+.foto-lampiran{width:100%;height:auto}
+.modal>.label-pin{grid-column:1/3;align-self:center}.modal>.tombol-gps{grid-column:3/5;justify-self:end}
+.peta-pin{width:100%;height:200px;object-fit:cover}
+.modal>.tombol-batal{grid-column:2/3}.modal>.tombol-kirim{grid-column:3/5}
+.modal-detail>.avatar-penulis{grid-area:1/1/3/2}
+.modal-detail{grid-template-columns:repeat(4,minmax(0,1fr))}
+.modal-detail>.nama-penulis{grid-area:1/1/2/4;padding-left:52px}
+.modal-detail>.info-posting{grid-area:2/1/3/4;padding-left:52px}
+.foto-utama{grid-area:5/1/6/5;width:100%;height:auto}
+.modal>.geser-kiri,.modal>.geser-kanan{grid-area:5/1/6/5;align-self:center;width:40px;padding:0}
+.modal>.geser-kiri{justify-self:start;position:relative;left:10px}.modal>.geser-kanan{justify-self:end;position:relative;right:10px}
+.modal>.hitung-foto{grid-area:5/1/6/5;justify-self:end;align-self:end;position:relative;right:10px;bottom:10px;padding:2px 10px}
+.modal>.mini-a{grid-column:1}.modal>.mini-b{grid-column:2}
+.mini-a,.mini-b{width:100%;height:auto}
+.info-detail{white-space:pre-line;padding:12px;align-self:stretch;overflow-wrap:anywhere}
+.modal>.info-a{grid-column:1/3}.modal>.info-b{grid-column:3}.modal>.info-c{grid-column:4}
+.modal>.judul-validasi{grid-column:1/3}.modal>.jumlah-validasi{grid-column:3/5;justify-self:end}
+.modal-detail>.jalur-bar{grid-area:auto/1/auto/5}
+.modal-detail>.isi-bar{grid-column:1/-1;position:relative}
+.baris-riwayat{white-space:pre-line;padding:10px 14px}
+.modal>.catatan-pemilik{grid-column:1/3;align-self:center}.modal>.tombol-arsip{grid-column:3/5;justify-self:end}
+.modal-profil>.avatar-profil{grid-area:3/1/5/2;width:56px;height:56px}
+.modal-profil>.nama-profil{grid-area:3/1/4/4;padding-left:70px;font-size:18px;line-height:28px}
+.modal-profil>.handle-profil{grid-area:4/1/5/4;padding-left:70px}
+.modal-profil>.tombol-edit{grid-area:3/4/5/5;align-self:center}
+.item-riwayat{justify-content:flex-start;text-align:left;padding:12px 14px;line-height:20px}
+.layar>.notifikasi{grid-column:9/14;padding:14px 16px;font-size:13px}
+.layar>.notifikasi:first-child{grid-row:1;position:relative;top:24px}
+.layar>.notifikasi:not(:first-child){position:relative;top:24px}
+
+body{font-family:Arial,Helvetica,sans-serif;background:#FFFFFF;color:#374151}
+.layar{background:#FFFFFF;border-top:1px solid #374151;border-bottom:1px solid #374151}
+.latar-modal{background:#D1D5DB}
+.header-utama,.footer-utama{background:#F3F4F6;border:1px solid #374151}
+.card-laporan,.kartu-keadaan,.menu-pilihan,.kartu-kpi,.card-distribusi,.card-wilayah,.card-skema,.card-tata,.modal,.notifikasi{background:#FFFFFF;border:1px solid #374151}
+button,a,.kolom-input,.kode-skema,.info-detail,.baris-wilayah,.baris-riwayat,.kotak-dampak,.info-titik,.hitung-foto,.banner-galat{border:1px solid #374151;background:#FFFFFF}
+.tombol-utama,.tombol-kirim,.opsi-aktif,.menu-aktif,.tombol-detail,.label-dampak,.banner-galat{background:#D1D5DB;border:1px solid #374151}
+.kerangka-muat{background:#F3F4F6;border:1px solid #374151}
+.jalur-bar{background:#F3F4F6;border:1px solid #374151;border-radius:0}.isi-bar{background:#374151;border-radius:0}
+.chip-domain::before{background:#D1D5DB;border:1px solid #374151}
+.ik-cari::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2215%22%20height%3D%2215%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L16%2016M16%200L0%2016%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E")}.ik-bawah::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2215%22%20height%3D%2215%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L16%2016M16%200L0%2016%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E")}.ik-plus::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2215%22%20height%3D%2215%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L16%2016M16%200L0%2016%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E")}.ik-masuk::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2215%22%20height%3D%2215%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L16%2016M16%200L0%2016%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E")}.ik-bulan::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2215%22%20height%3D%2215%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L16%2016M16%200L0%2016%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E")}.ik-pin::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2215%22%20height%3D%2215%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L16%2016M16%200L0%2016%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E")}.ik-gps::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2215%22%20height%3D%2215%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L16%2016M16%200L0%2016%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E")}.ik-lapis::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2215%22%20height%3D%2215%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L16%2016M16%200L0%2016%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E")}.ik-keluar::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2215%22%20height%3D%2215%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L16%2016M16%200L0%2016%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E")}.ik-tutup::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2215%22%20height%3D%2215%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L16%2016M16%200L0%2016%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E")}.ik-kiri::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2215%22%20height%3D%2215%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L16%2016M16%200L0%2016%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E")}.ik-kanan::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2215%22%20height%3D%2215%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L16%2016M16%200L0%2016%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E")}.ik-cek::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2215%22%20height%3D%2215%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L16%2016M16%200L0%2016%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E")}.ik-arsip::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2215%22%20height%3D%2215%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L16%2016M16%200L0%2016%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E")}.ik-foto::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2215%22%20height%3D%2215%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L16%2016M16%200L0%2016%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E")}.ik-edit::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2215%22%20height%3D%2215%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L16%2016M16%200L0%2016%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E")}.ik-unduh::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2215%22%20height%3D%2215%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L16%2016M16%200L0%2016%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E")}.ik-database::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2215%22%20height%3D%2215%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L16%2016M16%200L0%2016%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E")}</style>
+</head>
+<body>
+
+<header class="sampul-dokumen"><h1 class="judul-halaman">PantauKota — Low-Fidelity Wireframe</h1><p class="subjudul-halaman">16 layar desktop, lebar 1440px. Setiap layar didahului penjelasan.</p></header>
+
+<nav class="daftar-layar">
+  <a class="tautan-daftar" href="#linimasa-tamu">1. Linimasa &amp; Peta (belum masuk)</a>
+  <a class="tautan-daftar" href="#linimasa-masuk">2. Linimasa &amp; Peta (sudah masuk)</a>
+  <a class="tautan-daftar" href="#keadaan">3. Keadaan Linimasa</a>
+  <a class="tautan-daftar" href="#menu">4. Menu pilihan dan tab</a>
+  <a class="tautan-daftar" href="#tren">5. Tren &amp; Skema</a>
+  <a class="tautan-daftar" href="#tata-kelola">6. Tata Kelola</a>
+  <a class="tautan-daftar" href="#lapor-tamu">7. Modal Buat Laporan (belum masuk)</a>
+  <a class="tautan-daftar" href="#lapor-form">8. Modal Buat Laporan (form)</a>
+  <a class="tautan-daftar" href="#detail-tamu">9. Modal Detail Laporan (belum masuk)</a>
+  <a class="tautan-daftar" href="#detail-validasi">10. Modal Detail: form validasi (pembuat laporan)</a>
+  <a class="tautan-daftar" href="#detail-terverifikasi">11. Modal Detail: sudah divalidasi</a>
+  <a class="tautan-daftar" href="#profil">12. Modal Profil sendiri</a>
+  <a class="tautan-daftar" href="#profil-edit">13. Modal Profil: edit</a>
+  <a class="tautan-daftar" href="#profil-lain">14. Modal Profil orang lain</a>
+  <a class="tautan-daftar" href="#notifikasi">15. Notifikasi (toast)</a>
+  <a class="tautan-daftar" href="#galat">16. Halaman Gangguan</a>
+</nav>
+
+<section class="penjelasan-halaman" id="linimasa-tamu">
+  <h2 class="judul-penjelasan">1. Linimasa &amp; Peta (belum masuk)</h2>
+  <p class="teks-fungsi">Fungsi: Halaman utama untuk membaca laporan warga dan melihat sebarannya di peta.</p>
+  <p class="teks-elemen">Elemen utama: header dan menu, judul, pencarian dan 3 filter, 2 kartu laporan, peta, chip fokus wilayah, legenda domain, footer.</p>
+  <p class="teks-alur">Interaksi: "Mulai Kontribusi" membuka layar 7. Judul atau foto laporan membuka layar 9. Nama penulis membuka layar 14. "Masuk Akun" memakai Google.</p>
+</section>
+
+<section class="layar halaman" data-nama="1 Linimasa &amp; Peta (belum masuk)">
+  <header class="header-utama"><img class="logo-aplikasi" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2235%22%20height%3D%2235%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L36%2036M36%200L0%2036%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E" alt="Logo" width="36" height="36"><strong class="nama-aplikasi">PantauKota</strong><small class="nama-kota">Palangka Raya</small><a class="menu-linimasa menu-aktif">Linimasa &amp; Peta</a><a class="menu-tren menu-item">Tren &amp; Skema</a><a class="menu-tata menu-item">Tata Kelola</a><button class="tombol-utama pakai-ikon ik-plus">Mulai Kontribusi</button></header>
+  <header class="bagian-judul"><h1 class="judul-halaman">Linimasa &amp; Peta Keluhan Publik Kota Palangka Raya</h1><p class="subjudul-halaman">Pusat informasi publik independen berbasis crowdsourcing warga tanpa keterikatan SLA instansi.</p><button class="tombol-kedua pakai-ikon ik-masuk">Masuk Akun</button><button class="tombol-tema pakai-ikon ik-bulan"></button></header>
+  <nav class="bar-filter"><button class="kolom-cari pakai-ikon ik-cari">Cari laporan, jalan, @akun, kecamatan, atau #tag...</button><button class="pilihan-filter pakai-ikon ik-bawah">Semua Domain (6)</button><button class="pilihan-filter pakai-ikon ik-bawah">Semua Kecamatan</button><button class="pilihan-filter pakai-ikon ik-bawah">Semua Status</button></nav>
+  <h2 class="judul-linimasa">Linimasa Laporan Warga</h2><small class="jumlah-postingan">2 postingan</small>
+  <article class="card-laporan laporan-1"><img class="avatar-penulis" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Ccircle%20cx%3D%2220.0%22%20cy%3D%2220.0%22%20r%3D%2219.5%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M5.859999999999999%205.859999999999999L34.14%2034.14M34.14%205.859999999999999L5.859999999999999%2034.14%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E" alt="Avatar" width="40" height="40"><strong class="nama-penulis">Warga Palangka Raya</strong><small class="info-posting">@wargapky · 31 Des 2026 · 08:30 WIB</small><mark class="label-dampak dampak-kritis">Kritis</mark><small class="meta-laporan">Sanitasi · Kec. Pahandut · Dilaporkan</small><h3 class="judul-laporan">Luapan drainase dan genangan di kawasan Flamboyan Bawah saat hujan deras</h3><p class="deskripsi-laporan">Setiap curah hujan tinggi mengguyur Kota Palangka Raya, saluran drainase menuju Sungai Kahayan di kawasan Flamboyan Bawah dan tepi Jl. Ahmad Yani kerap meluap karena sedimentasi serta sampah plastik. Genangan setinggi 20–30 cm merendam badan jalan dan menghambat aktivitas warga maupun pedagang pasar.</p><p class="tag-laporan">#flamboyan-bawah  #drainase  #banjir-palangkaraya</p><img class="foto-kiri" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22315%22%20height%3D%22236%22%20viewBox%3D%220%200%20315%20236%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%22314%22%20height%3D%22235%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L315%20236M315%200L0%20236%22%20stroke%3D%22%23374151%22/%3E%3Crect%20x%3D%22125.9%22%20y%3D%22105.0%22%20width%3D%2263.2%22%20height%3D%2226%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23374151%22/%3E%3Ctext%20x%3D%22157.5%22%20y%3D%22122.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2212%22%20fill%3D%22%23374151%22%3EFoto%201%3C/text%3E%3C/svg%3E" alt="Foto 1" width="315" height="236"><img class="foto-kanan" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22315%22%20height%3D%22236%22%20viewBox%3D%220%200%20315%20236%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%22314%22%20height%3D%22235%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L315%20236M315%200L0%20236%22%20stroke%3D%22%23374151%22/%3E%3Crect%20x%3D%22125.9%22%20y%3D%22105.0%22%20width%3D%2263.2%22%20height%3D%2226%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23374151%22/%3E%3Ctext%20x%3D%22157.5%22%20y%3D%22122.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2212%22%20fill%3D%22%23374151%22%3EFoto%202%3C/text%3E%3C/svg%3E" alt="Foto 2" width="315" height="236"><img class="ikon-lokasi" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2018%2018%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2217%22%20height%3D%2217%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L18%2018M18%200L0%2018%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E" alt="Ikon pin" width="18" height="18"><address class="lokasi-laporan">Kawasan Flamboyan Bawah &amp; Jl. Ahmad Yani, tepi Sungai Kahayan</address><button class="tombol-fokus">Fokus Peta</button><button class="tombol-detail">0 konfirmasi · Detail &amp; Validasi</button></article>
+  <article class="card-laporan laporan-2"><img class="avatar-penulis" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Ccircle%20cx%3D%2220.0%22%20cy%3D%2220.0%22%20r%3D%2219.5%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M5.859999999999999%205.859999999999999L34.14%2034.14M34.14%205.859999999999999L5.859999999999999%2034.14%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E" alt="Avatar" width="40" height="40"><strong class="nama-penulis">Warga Palangka Raya</strong><small class="info-posting">@wargapky · 31 Des 2026 · 08:30 WIB</small><mark class="label-dampak dampak-tinggi">Tinggi</mark><small class="meta-laporan">Infrastruktur · Kec. Jekan Raya · Dilaporkan</small><h3 class="judul-laporan">Aspal berlubang dan bahu jalan tergerus di ruas Jl. Mahir Mahar (Lingkar Luar)</h3><p class="deskripsi-laporan">Sejumlah titik di ruas Jalan Mahir Mahar (Lingkar Luar Palangka Raya) mengalami kerusakan lapisan aspal dengan lubang lebar yang tergenang air hujan serta erosi bahu jalan. Kondisi ini kerap dikeluhkan pengguna jalan lintas kota dan pengendara roda dua karena rawan kecelakaan pada malam hari.</p><p class="tag-laporan">#mahir-mahar  #lingkar-luar  #jalan-berlubang</p><img class="foto-kiri" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22315%22%20height%3D%22236%22%20viewBox%3D%220%200%20315%20236%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%22314%22%20height%3D%22235%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L315%20236M315%200L0%20236%22%20stroke%3D%22%23374151%22/%3E%3Crect%20x%3D%22125.9%22%20y%3D%22105.0%22%20width%3D%2263.2%22%20height%3D%2226%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23374151%22/%3E%3Ctext%20x%3D%22157.5%22%20y%3D%22122.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2212%22%20fill%3D%22%23374151%22%3EFoto%201%3C/text%3E%3C/svg%3E" alt="Foto 1" width="315" height="236"><img class="foto-kanan" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22315%22%20height%3D%22236%22%20viewBox%3D%220%200%20315%20236%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%22314%22%20height%3D%22235%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L315%20236M315%200L0%20236%22%20stroke%3D%22%23374151%22/%3E%3Crect%20x%3D%22125.9%22%20y%3D%22105.0%22%20width%3D%2263.2%22%20height%3D%2226%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23374151%22/%3E%3Ctext%20x%3D%22157.5%22%20y%3D%22122.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2212%22%20fill%3D%22%23374151%22%3EFoto%202%3C/text%3E%3C/svg%3E" alt="Foto 2" width="315" height="236"><img class="ikon-lokasi" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2018%2018%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2217%22%20height%3D%2217%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L18%2018M18%200L0%2018%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E" alt="Ikon pin" width="18" height="18"><address class="lokasi-laporan">Jl. Mahir Mahar KM 6 (Lingkar Luar Palangka Raya)</address><button class="tombol-fokus">Fokus Peta</button><button class="tombol-detail">0 konfirmasi · Detail &amp; Validasi</button></article>
+  <aside class="panel-peta"><img class="gambar-peta" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22680%22%20height%3D%22580%22%20viewBox%3D%220%200%20680%20580%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%22679%22%20height%3D%22579%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L680%20580M680%200L0%20580%22%20stroke%3D%22%23374151%22/%3E%3Crect%20x%3D%22265.2%22%20y%3D%22277.0%22%20width%3D%22149.6%22%20height%3D%2226%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23374151%22/%3E%3Ctext%20x%3D%22340.0%22%20y%3D%22294.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2212%22%20fill%3D%22%23374151%22%3EPeta%20OpenStreetMap%3C/text%3E%3C/svg%3E" alt="Peta OpenStreetMap" width="680" height="580"><button class="tombol-lokasi pakai-ikon ik-gps">Lokasi Saya</button><button class="tombol-lapisan pakai-ikon ik-lapis">OpenStreetMap Standar</button><small class="info-titik">2 titik laporan · Kota Palangka Raya</small><small class="label-fokus">Fokus:</small><button class="chip-wilayah">Pusat Kota</button><button class="chip-wilayah">Pahandut</button><button class="chip-wilayah">Jekan Raya</button><button class="chip-wilayah">Sabangau</button><button class="chip-wilayah">Bukit Batu</button><button class="chip-wilayah">Rakumpit</button><button class="chip-domain domain-1">Infrastruktur</button><button class="chip-domain domain-2">Sanitasi</button><button class="chip-domain domain-3">Mobilitas</button><button class="chip-domain domain-4">Lingkungan</button><button class="chip-domain domain-5">Utilitas</button><button class="chip-domain domain-6">Keselamatan</button></aside>
+  <footer class="footer-utama"><small class="teks-footer">PantauKota Palangka Raya · Pusat Informasi Web Terbuka (Independen, Tanpa SLA)</small><a class="tautan-footer">Ekspor Data Terbuka</a><a class="tautan-footer">Tata Kelola Data</a></footer>
+</section>
+
+<section class="penjelasan-halaman" id="linimasa-masuk">
+  <h2 class="judul-penjelasan">2. Linimasa &amp; Peta (sudah masuk)</h2>
+  <p class="teks-fungsi">Fungsi: Tampilan halaman utama setelah kontributor masuk akun.</p>
+  <p class="teks-elemen">Elemen utama: chip akun, tombol Keluar, dan tautan "Reset ke 2 Data Berita" (di aplikasi baru tampil jika ada lebih dari 2 laporan).</p>
+  <p class="teks-alur">Interaksi: Chip akun membuka profil sendiri (layar 12). "Keluar" kembali ke layar 1.</p>
+</section>
+
+<section class="layar halaman" data-nama="2 Linimasa &amp; Peta (sudah masuk)">
+  <header class="header-utama"><img class="logo-aplikasi" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2235%22%20height%3D%2235%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L36%2036M36%200L0%2036%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E" alt="Logo" width="36" height="36"><strong class="nama-aplikasi">PantauKota</strong><small class="nama-kota">Palangka Raya</small><a class="menu-linimasa menu-aktif">Linimasa &amp; Peta</a><a class="menu-tren menu-item">Tren &amp; Skema</a><a class="menu-tata menu-item">Tata Kelola</a><button class="tombol-utama pakai-ikon ik-plus">Mulai Kontribusi</button></header>
+  <header class="bagian-judul"><h1 class="judul-halaman">Linimasa &amp; Peta Keluhan Publik Kota Palangka Raya</h1><p class="subjudul-halaman">Pusat informasi publik independen berbasis crowdsourcing warga tanpa keterikatan SLA instansi.</p><button class="chip-akun">Warga Palangka Raya
+@wargapky</button><button class="tombol-kedua pakai-ikon ik-keluar">Keluar</button><button class="tombol-tema pakai-ikon ik-bulan"></button></header>
+  <nav class="bar-filter"><button class="kolom-cari pakai-ikon ik-cari">Cari laporan, jalan, @akun, kecamatan, atau #tag...</button><button class="pilihan-filter pakai-ikon ik-bawah">Semua Domain (6)</button><button class="pilihan-filter pakai-ikon ik-bawah">Semua Kecamatan</button><button class="pilihan-filter pakai-ikon ik-bawah">Semua Status</button></nav>
+  <h2 class="judul-linimasa">Linimasa Laporan Warga</h2><button class="tautan-reset">Reset ke 2 Data Berita</button><small class="jumlah-postingan">2 postingan</small>
+  <article class="card-laporan laporan-1"><img class="avatar-penulis" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Ccircle%20cx%3D%2220.0%22%20cy%3D%2220.0%22%20r%3D%2219.5%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M5.859999999999999%205.859999999999999L34.14%2034.14M34.14%205.859999999999999L5.859999999999999%2034.14%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E" alt="Avatar" width="40" height="40"><strong class="nama-penulis">Warga Palangka Raya</strong><small class="info-posting">@wargapky · 31 Des 2026 · 08:30 WIB</small><mark class="label-dampak dampak-kritis">Kritis</mark><small class="meta-laporan">Sanitasi · Kec. Pahandut · Dilaporkan</small><h3 class="judul-laporan">Luapan drainase dan genangan di kawasan Flamboyan Bawah saat hujan deras</h3><p class="deskripsi-laporan">Setiap curah hujan tinggi mengguyur Kota Palangka Raya, saluran drainase menuju Sungai Kahayan di kawasan Flamboyan Bawah dan tepi Jl. Ahmad Yani kerap meluap karena sedimentasi serta sampah plastik. Genangan setinggi 20–30 cm merendam badan jalan dan menghambat aktivitas warga maupun pedagang pasar.</p><p class="tag-laporan">#flamboyan-bawah  #drainase  #banjir-palangkaraya</p><img class="foto-kiri" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22315%22%20height%3D%22236%22%20viewBox%3D%220%200%20315%20236%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%22314%22%20height%3D%22235%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L315%20236M315%200L0%20236%22%20stroke%3D%22%23374151%22/%3E%3Crect%20x%3D%22125.9%22%20y%3D%22105.0%22%20width%3D%2263.2%22%20height%3D%2226%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23374151%22/%3E%3Ctext%20x%3D%22157.5%22%20y%3D%22122.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2212%22%20fill%3D%22%23374151%22%3EFoto%201%3C/text%3E%3C/svg%3E" alt="Foto 1" width="315" height="236"><img class="foto-kanan" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22315%22%20height%3D%22236%22%20viewBox%3D%220%200%20315%20236%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%22314%22%20height%3D%22235%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L315%20236M315%200L0%20236%22%20stroke%3D%22%23374151%22/%3E%3Crect%20x%3D%22125.9%22%20y%3D%22105.0%22%20width%3D%2263.2%22%20height%3D%2226%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23374151%22/%3E%3Ctext%20x%3D%22157.5%22%20y%3D%22122.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2212%22%20fill%3D%22%23374151%22%3EFoto%202%3C/text%3E%3C/svg%3E" alt="Foto 2" width="315" height="236"><img class="ikon-lokasi" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2018%2018%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2217%22%20height%3D%2217%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L18%2018M18%200L0%2018%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E" alt="Ikon pin" width="18" height="18"><address class="lokasi-laporan">Kawasan Flamboyan Bawah &amp; Jl. Ahmad Yani, tepi Sungai Kahayan</address><button class="tombol-fokus">Fokus Peta</button><button class="tombol-detail">0 konfirmasi · Detail &amp; Validasi</button></article>
+  <article class="card-laporan laporan-2"><img class="avatar-penulis" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Ccircle%20cx%3D%2220.0%22%20cy%3D%2220.0%22%20r%3D%2219.5%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M5.859999999999999%205.859999999999999L34.14%2034.14M34.14%205.859999999999999L5.859999999999999%2034.14%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E" alt="Avatar" width="40" height="40"><strong class="nama-penulis">Warga Palangka Raya</strong><small class="info-posting">@wargapky · 31 Des 2026 · 08:30 WIB</small><mark class="label-dampak dampak-tinggi">Tinggi</mark><small class="meta-laporan">Infrastruktur · Kec. Jekan Raya · Dilaporkan</small><h3 class="judul-laporan">Aspal berlubang dan bahu jalan tergerus di ruas Jl. Mahir Mahar (Lingkar Luar)</h3><p class="deskripsi-laporan">Sejumlah titik di ruas Jalan Mahir Mahar (Lingkar Luar Palangka Raya) mengalami kerusakan lapisan aspal dengan lubang lebar yang tergenang air hujan serta erosi bahu jalan. Kondisi ini kerap dikeluhkan pengguna jalan lintas kota dan pengendara roda dua karena rawan kecelakaan pada malam hari.</p><p class="tag-laporan">#mahir-mahar  #lingkar-luar  #jalan-berlubang</p><img class="foto-kiri" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22315%22%20height%3D%22236%22%20viewBox%3D%220%200%20315%20236%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%22314%22%20height%3D%22235%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L315%20236M315%200L0%20236%22%20stroke%3D%22%23374151%22/%3E%3Crect%20x%3D%22125.9%22%20y%3D%22105.0%22%20width%3D%2263.2%22%20height%3D%2226%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23374151%22/%3E%3Ctext%20x%3D%22157.5%22%20y%3D%22122.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2212%22%20fill%3D%22%23374151%22%3EFoto%201%3C/text%3E%3C/svg%3E" alt="Foto 1" width="315" height="236"><img class="foto-kanan" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22315%22%20height%3D%22236%22%20viewBox%3D%220%200%20315%20236%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%22314%22%20height%3D%22235%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L315%20236M315%200L0%20236%22%20stroke%3D%22%23374151%22/%3E%3Crect%20x%3D%22125.9%22%20y%3D%22105.0%22%20width%3D%2263.2%22%20height%3D%2226%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23374151%22/%3E%3Ctext%20x%3D%22157.5%22%20y%3D%22122.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2212%22%20fill%3D%22%23374151%22%3EFoto%202%3C/text%3E%3C/svg%3E" alt="Foto 2" width="315" height="236"><img class="ikon-lokasi" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2018%2018%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2217%22%20height%3D%2217%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L18%2018M18%200L0%2018%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E" alt="Ikon pin" width="18" height="18"><address class="lokasi-laporan">Jl. Mahir Mahar KM 6 (Lingkar Luar Palangka Raya)</address><button class="tombol-fokus">Fokus Peta</button><button class="tombol-detail">0 konfirmasi · Detail &amp; Validasi</button></article>
+  <aside class="panel-peta"><img class="gambar-peta" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22680%22%20height%3D%22580%22%20viewBox%3D%220%200%20680%20580%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%22679%22%20height%3D%22579%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L680%20580M680%200L0%20580%22%20stroke%3D%22%23374151%22/%3E%3Crect%20x%3D%22265.2%22%20y%3D%22277.0%22%20width%3D%22149.6%22%20height%3D%2226%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23374151%22/%3E%3Ctext%20x%3D%22340.0%22%20y%3D%22294.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2212%22%20fill%3D%22%23374151%22%3EPeta%20OpenStreetMap%3C/text%3E%3C/svg%3E" alt="Peta OpenStreetMap" width="680" height="580"><button class="tombol-lokasi pakai-ikon ik-gps">Lokasi Saya</button><button class="tombol-lapisan pakai-ikon ik-lapis">OpenStreetMap Standar</button><small class="info-titik">2 titik laporan · Kota Palangka Raya</small><small class="label-fokus">Fokus:</small><button class="chip-wilayah">Pusat Kota</button><button class="chip-wilayah">Pahandut</button><button class="chip-wilayah">Jekan Raya</button><button class="chip-wilayah">Sabangau</button><button class="chip-wilayah">Bukit Batu</button><button class="chip-wilayah">Rakumpit</button><button class="chip-domain domain-1">Infrastruktur</button><button class="chip-domain domain-2">Sanitasi</button><button class="chip-domain domain-3">Mobilitas</button><button class="chip-domain domain-4">Lingkungan</button><button class="chip-domain domain-5">Utilitas</button><button class="chip-domain domain-6">Keselamatan</button></aside>
+  <footer class="footer-utama"><small class="teks-footer">PantauKota Palangka Raya · Pusat Informasi Web Terbuka (Independen, Tanpa SLA)</small><a class="tautan-footer">Ekspor Data Terbuka</a><a class="tautan-footer">Tata Kelola Data</a></footer>
+</section>
+
+<section class="penjelasan-halaman" id="keadaan">
+  <h2 class="judul-penjelasan">3. Keadaan Linimasa</h2>
+  <p class="teks-fungsi">Fungsi: Variasi tampilan saat data belum siap, kosong, tidak cocok, atau gagal.</p>
+  <p class="teks-elemen">Elemen utama: kerangka muat, kartu kosong, pesan filter, banner galat.</p>
+  <p class="teks-alur">Interaksi: "Atur Ulang Filter" mengosongkan pencarian dan semua filter.</p>
+</section>
+
+<section class="layar halaman" data-nama="3 Keadaan Linimasa">
+  <header class="header-utama"><img class="logo-aplikasi" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2235%22%20height%3D%2235%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L36%2036M36%200L0%2036%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E" alt="Logo" width="36" height="36"><strong class="nama-aplikasi">PantauKota</strong><small class="nama-kota">Palangka Raya</small><a class="menu-linimasa menu-aktif">Linimasa &amp; Peta</a><a class="menu-tren menu-item">Tren &amp; Skema</a><a class="menu-tata menu-item">Tata Kelola</a><button class="tombol-utama pakai-ikon ik-plus">Mulai Kontribusi</button></header>
+  <article class="kartu-keadaan setengah"><h3 class="judul-kartu">Sedang memuat data</h3><p class="kerangka-muat">Memuat…</p><p class="kerangka-muat">Memuat…</p></article>
+  <article class="kartu-keadaan setengah"><h3 class="judul-kartu">Linimasa kosong</h3><strong class="teks-tebal">Belum Ada Postingan di Linimasa Palangka Raya</strong><p class="teks-kecil">Anda dapat memuat 2 laporan berdasarkan berita umum Kota Palangka Raya atau klik Mulai Kontribusi di kanan atas untuk membuat postingan baru.</p><button class="tombol-utama pakai-ikon ik-database">Masuk &amp; Muat 2 Data Berita</button><button class="tombol-kedua pakai-ikon ik-database">Muat 2 Data Berita Palangka Raya (sudah masuk)</button><button class="tombol-kedua">Memuat Data...</button></article>
+  <article class="kartu-keadaan setengah"><h3 class="judul-kartu">Filter tanpa hasil</h3><p class="teks-tengah">Tidak ada postingan yang cocok dengan filter aktif.</p><button class="tombol-kedua">Atur Ulang Filter</button></article>
+  <article class="kartu-keadaan setengah"><h3 class="judul-kartu">Gagal sinkronisasi</h3><p class="banner-galat">Terjadi kendala saat menyinkronkan data Firestore: [pesan kesalahan]</p></article>
+  <footer class="footer-utama"><small class="teks-footer">PantauKota Palangka Raya · Pusat Informasi Web Terbuka (Independen, Tanpa SLA)</small><a class="tautan-footer">Ekspor Data Terbuka</a><a class="tautan-footer">Tata Kelola Data</a></footer>
+</section>
+
+<section class="penjelasan-halaman" id="menu">
+  <h2 class="judul-penjelasan">4. Menu pilihan dan tab</h2>
+  <p class="teks-fungsi">Fungsi: Semua isi dropdown dan tab yang tersembunyi di layar lain.</p>
+  <p class="teks-elemen">Elemen utama: filter domain, kecamatan, status, lapisan peta, pilihan di form, serta tab khusus layar kecil.</p>
+  <p class="teks-alur">Interaksi: Opsi yang gelap atau berwarna adalah yang sedang dipilih. Tab navigasi dan tab Semua/Linimasa/Peta di aplikasi asli hanya muncul di layar sempit.</p>
+</section>
+
+<section class="layar halaman" data-nama="4 Menu pilihan dan tab">
+  <article class="menu-pilihan seperempat"><h3 class="judul-kartu">Filter Domain</h3><button class="opsi-aktif">Semua Domain (6)</button><button class="opsi-menu">Infrastruktur</button><button class="opsi-menu">Sanitasi</button><button class="opsi-menu">Mobilitas</button><button class="opsi-menu">Lingkungan</button><button class="opsi-menu">Utilitas</button><button class="opsi-menu">Keselamatan</button></article>
+  <article class="menu-pilihan seperempat"><h3 class="judul-kartu">Filter Kecamatan</h3><button class="opsi-aktif">Semua Kecamatan</button><button class="opsi-menu">Kec. Pahandut</button><button class="opsi-menu">Kec. Jekan Raya</button><button class="opsi-menu">Kec. Sabangau</button><button class="opsi-menu">Kec. Bukit Batu</button><button class="opsi-menu">Kec. Rakumpit</button></article>
+  <article class="menu-pilihan seperempat"><h3 class="judul-kartu">Filter Status</h3><button class="opsi-aktif">Semua Status</button><button class="opsi-menu">Dilaporkan</button><button class="opsi-menu">Terverifikasi</button><button class="opsi-menu">Diarsipkan</button></article>
+  <article class="menu-pilihan seperempat"><h3 class="judul-kartu">Lapisan Peta</h3><button class="opsi-aktif">OpenStreetMap Gelap</button><button class="opsi-menu">OpenStreetMap Standar</button><button class="opsi-menu">OSM Jalan &amp; Wilayah</button><button class="opsi-menu">OpenTopoMap Topografi</button></article>
+  <article class="menu-pilihan seperempat"><h3 class="judul-kartu">Domain Permasalahan (form)</h3><button class="opsi-aktif">Infrastruktur Jalan &amp; Trotoar</button><button class="opsi-menu">Sanitasi &amp; Drainase</button><button class="opsi-menu">Mobilitas &amp; Lalu Lintas</button><button class="opsi-menu">Lingkungan &amp; Pohon</button><button class="opsi-menu">Utilitas &amp; Penerangan</button><button class="opsi-menu">Keselamatan Publik</button></article>
+  <article class="menu-pilihan seperempat"><h3 class="judul-kartu">Tingkat Dampak (form)</h3><button class="opsi-aktif">Sedang</button><button class="opsi-menu">Rendah</button><button class="opsi-menu">Tinggi</button><button class="opsi-menu">Kritis</button></article>
+  <article class="menu-pilihan seperempat"><h3 class="judul-kartu">Tab navigasi (layar kecil)</h3><button class="opsi-aktif">Linimasa &amp; Peta</button><button class="opsi-menu">Tren &amp; Skema</button><button class="opsi-menu">Tata Kelola</button></article>
+  <article class="menu-pilihan seperempat"><h3 class="judul-kartu">Tab tampilan (layar kecil)</h3><button class="opsi-aktif">Semua</button><button class="opsi-menu">Linimasa</button><button class="opsi-menu">Peta</button></article>
+</section>
+
+<section class="penjelasan-halaman" id="tren">
+  <h2 class="judul-penjelasan">5. Tren &amp; Skema</h2>
+  <p class="teks-fungsi">Fungsi: Ringkasan statistik dan unduhan data terbuka.</p>
+  <p class="teks-elemen">Elemen utama: 4 kartu angka, grafik batang per domain, wilayah dan tag, struktur data, tombol ekspor.</p>
+  <p class="teks-alur">Interaksi: Angka mengikuti filter aktif. "Unduh JSON" dan "Unduh CSV" mengunduh data.</p>
+</section>
+
+<section class="layar halaman" data-nama="5 Tren &amp; Skema">
+  <header class="header-utama"><img class="logo-aplikasi" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2235%22%20height%3D%2235%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L36%2036M36%200L0%2036%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E" alt="Logo" width="36" height="36"><strong class="nama-aplikasi">PantauKota</strong><small class="nama-kota">Palangka Raya</small><a class="menu-linimasa menu-item">Linimasa &amp; Peta</a><a class="menu-tren menu-aktif">Tren &amp; Skema</a><a class="menu-tata menu-item">Tata Kelola</a><button class="tombol-utama pakai-ikon ik-plus">Mulai Kontribusi</button></header>
+  <header class="bagian-judul"><h1 class="judul-halaman">Linimasa &amp; Peta Keluhan Publik Kota Palangka Raya</h1><p class="subjudul-halaman">Pusat informasi publik independen berbasis crowdsourcing warga tanpa keterikatan SLA instansi.</p><button class="tombol-kedua pakai-ikon ik-masuk">Masuk Akun</button><button class="tombol-tema pakai-ikon ik-bulan"></button></header>
+  <nav class="bar-filter"><button class="kolom-cari pakai-ikon ik-cari">Cari laporan, jalan, @akun, kecamatan, atau #tag...</button><button class="pilihan-filter pakai-ikon ik-bawah">Semua Domain (6)</button><button class="pilihan-filter pakai-ikon ik-bawah">Semua Kecamatan</button><button class="pilihan-filter pakai-ikon ik-bawah">Semua Status</button></nav>
+  <article class="kartu-kpi"><small class="label-kpi">Total Keluhan Palangka Raya</small><strong class="angka-kpi">2</strong><small class="catatan-kpi">Lintas 6 domain perkotaan</small></article>
+  <article class="kartu-kpi"><small class="label-kpi">Terverifikasi Komunitas</small><strong class="angka-kpi">0</strong><small class="catatan-kpi">0 konfirmasi warga</small></article>
+  <article class="kartu-kpi"><small class="label-kpi">Dampak Tinggi &amp; Kritis</small><strong class="angka-kpi">2</strong><small class="catatan-kpi">Tersebar di 2 kecamatan</small></article>
+  <article class="kartu-kpi"><small class="label-kpi">Keterikatan SLA Instansi</small><strong class="angka-kpi">0%</strong><small class="catatan-kpi">Independen · Data terbuka</small></article>
+  <article class="card-distribusi"><h3 class="judul-kartu">Distribusi Keluhan Lintas Domain</h3><p class="teks-kecil">Proporsi laporan terklasifikasi ke dalam enam domain standar perkotaan.</p><small class="label-baris" style="grid-row:3">Infrastruktur Jalan &amp; Trotoar</small><small class="nilai-baris" style="grid-row:3">1 laporan (50%)</small><i class="jalur-bar" style="grid-row:4"></i><i class="isi-bar" style="grid-row:4;width:50%;"></i><small class="label-baris" style="grid-row:5">Sanitasi &amp; Drainase</small><small class="nilai-baris" style="grid-row:5">1 laporan (50%)</small><i class="jalur-bar" style="grid-row:6"></i><i class="isi-bar" style="grid-row:6;width:50%;"></i><small class="label-baris" style="grid-row:7">Mobilitas &amp; Lalu Lintas</small><small class="nilai-baris" style="grid-row:7">0 laporan (0%)</small><i class="jalur-bar" style="grid-row:8"></i><small class="label-baris" style="grid-row:9">Lingkungan &amp; Pohon</small><small class="nilai-baris" style="grid-row:9">0 laporan (0%)</small><i class="jalur-bar" style="grid-row:10"></i><small class="label-baris" style="grid-row:11">Utilitas &amp; Penerangan</small><small class="nilai-baris" style="grid-row:11">0 laporan (0%)</small><i class="jalur-bar" style="grid-row:12"></i><small class="label-baris" style="grid-row:13">Keselamatan Publik</small><small class="nilai-baris" style="grid-row:13">0 laporan (0%)</small><i class="jalur-bar" style="grid-row:14"></i></article>
+  <article class="card-wilayah"><h3 class="judul-kartu">Konsentrasi Wilayah &amp; Tag Dominan</h3><p class="teks-kecil">Pemantauan kepadatan insiden berdasarkan kecamatan dan tag pencarian.</p><h4 class="subjudul-kartu">Kecamatan dengan Laporan Terbanyak</h4><p class="baris-wilayah">Kec. Pahandut — 1 laporan</p><p class="baris-wilayah">Kec. Jekan Raya — 1 laporan</p><h4 class="subjudul-kartu">Tag Klasifikasi Populer</h4><p class="daftar-tag">#flamboyan-bawah (1) · #drainase (1) · #banjir-palangkaraya (1) · #mahir-mahar (1) · #lingkar-luar (1) · #jalan-berlubang (1)</p><h4 class="subjudul-kartu">Distribusi Tingkat Dampak</h4><p class="kotak-dampak">Rendah
+0</p><p class="kotak-dampak">Sedang
+0</p><p class="kotak-dampak">Tinggi
+1</p><p class="kotak-dampak">Kritis
+1</p></article>
+  <article class="card-skema"><h3 class="judul-kartu">Struktur Data Terstandar (Ramping) &amp; Ekspor Terbuka</h3><p class="teks-kecil">Seluruh catatan publik tersedia bebas untuk penelitian, audit warga, atau pemantauan pihak terkait tanpa perjanjian SLA.</p><button class="tombol-json pakai-ikon ik-unduh">Unduh JSON</button><button class="tombol-csv pakai-ikon ik-unduh">Unduh CSV</button><pre class="kode-skema">{
+  "entity": "ComplaintReport",
+  "city": "Kota Palangka Raya",
+  "domain": "infrastructure | sanitation | mobility | environment | utilities | public_safety",
+  "severity": "low | medium | high | critical",
+  "status": "reported | community_verified | archived",
+  "coordinates": { "latitude": "number", "longitude": "number" },
+  "district": "Pahandut | Jekan Raya | Sabangau | Bukit Batu | Rakumpit",
+  "images": ["string (max 4 photos)"],
+  "author": { "authorName": "string", "authorHandle": "string", "createdAt": "timestamp" },
+  "validationCount": "integer"
+}</pre></article>
+  <footer class="footer-utama"><small class="teks-footer">PantauKota Palangka Raya · Pusat Informasi Web Terbuka (Independen, Tanpa SLA)</small><a class="tautan-footer">Ekspor Data Terbuka</a><a class="tautan-footer">Tata Kelola Data</a></footer>
+</section>
+
+<section class="penjelasan-halaman" id="tata-kelola">
+  <h2 class="judul-penjelasan">6. Tata Kelola</h2>
+  <p class="teks-fungsi">Fungsi: Menjelaskan posisi platform dan aturan data.</p>
+  <p class="teks-elemen">Elemen utama: 3 kartu informasi.</p>
+  <p class="teks-alur">Interaksi: Halaman baca saja, tanpa pencarian dan filter.</p>
+</section>
+
+<section class="layar halaman" data-nama="6 Tata Kelola">
+  <header class="header-utama"><img class="logo-aplikasi" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2235%22%20height%3D%2235%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L36%2036M36%200L0%2036%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E" alt="Logo" width="36" height="36"><strong class="nama-aplikasi">PantauKota</strong><small class="nama-kota">Palangka Raya</small><a class="menu-linimasa menu-item">Linimasa &amp; Peta</a><a class="menu-tren menu-item">Tren &amp; Skema</a><a class="menu-tata menu-aktif">Tata Kelola</a><button class="tombol-utama pakai-ikon ik-plus">Mulai Kontribusi</button></header>
+  <header class="bagian-judul"><h1 class="judul-halaman">Linimasa &amp; Peta Keluhan Publik Kota Palangka Raya</h1><p class="subjudul-halaman">Pusat informasi publik independen berbasis crowdsourcing warga tanpa keterikatan SLA instansi.</p><button class="tombol-kedua pakai-ikon ik-masuk">Masuk Akun</button><button class="tombol-tema pakai-ikon ik-bulan"></button></header>
+  <article class="card-tata"><h3 class="judul-kartu">Independensi &amp; Tanpa SLA</h3><p class="teks-kecil">Posisi platform sebagai pusat informasi publik terbuka.</p><p class="teks-isi">PantauKota Palangka Raya tidak terikat struktur organisasi maupun Service Level Agreement (SLA) dengan instansi atau operator layanan mana pun.</p><p class="teks-isi">Status laporan mencerminkan observasi warga (Dilaporkan, Terverifikasi Komunitas, Diarsipkan).</p></article>
+  <article class="card-tata"><h3 class="judul-kartu">Transparansi Profil &amp; Waktu Postingan</h3><p class="teks-kecil">Akuntabilitas sosial setiap laporan lapangan.</p><p class="teks-isi">Setiap postingan memuat identitas akun kontributor (nama tampilan, @handle), tanggal, dan jam publikasi (WIB) serta dokumentasi foto.</p><p class="teks-isi">Kolom kontribusi dan validasi tersembunyi dalam mode baca hingga pengguna memilih untuk berkontribusi.</p></article>
+  <article class="card-tata"><h3 class="judul-kartu">Cakupan Spasial Kota Palangka Raya</h3><p class="teks-kecil">Peta OpenStreetMap bebas API key untuk 5 kecamatan.</p><p class="teks-isi">Koordinat keluhan dipetakan di atas lapisan OpenStreetMap bebas API key yang mencakup kecamatan Pahandut, Jekan Raya, Sabangau, Bukit Batu, dan Rakumpit.</p><p class="teks-isi">Seluruh dataset ramping dapat diunduh bebas dalam format JSON maupun CSV melalui menu Tren &amp; Skema.</p></article>
+  <footer class="footer-utama"><small class="teks-footer">PantauKota Palangka Raya · Pusat Informasi Web Terbuka (Independen, Tanpa SLA)</small><a class="tautan-footer">Ekspor Data Terbuka</a><a class="tautan-footer">Tata Kelola Data</a></footer>
+</section>
+
+<section class="penjelasan-halaman" id="lapor-tamu">
+  <h2 class="judul-penjelasan">7. Modal Buat Laporan (belum masuk)</h2>
+  <p class="teks-fungsi">Fungsi: Meminta pengguna masuk sebelum berkontribusi.</p>
+  <p class="teks-elemen">Elemen utama: judul modal, pesan ajakan, tombol Google, tombol tutup.</p>
+  <p class="teks-alur">Interaksi: "Masuk dengan Google" lalu lanjut ke layar 8. Tombol X menutup modal.</p>
+</section>
+
+<section class="layar latar-modal" data-nama="7 Modal Buat Laporan (belum masuk)">
+  <article class="modal modal-sempit"><button class="tombol-tutup pakai-ikon ik-tutup"></button><h3 class="judul-modal">Buat Postingan Keluhan — Kota Palangka Raya</h3><p class="teks-kecil">Dipublikasikan atas nama Kontributor (@wargapky) secara terbuka tanpa keterikatan SLA instansi.</p><strong class="teks-tebal">Masuk Terlebih Dahulu untuk Memulai Kontribusi</strong><p class="teks-kecil">Setiap postingan menampilkan profil kontributor, tanggal, dan jam pengiriman secara transparan.</p><button class="tombol-utama pakai-ikon ik-masuk">Masuk dengan Google</button></article>
+</section>
+
+<section class="penjelasan-halaman" id="lapor-form">
+  <h2 class="judul-penjelasan">8. Modal Buat Laporan (form)</h2>
+  <p class="teks-fungsi">Fungsi: Membuat laporan keluhan baru dengan foto dan titik lokasi.</p>
+  <p class="teks-elemen">Elemen utama: domain, dampak, judul, deskripsi, lokasi, kecamatan, tag, foto (maks. 4), peta pin, tombol Batal dan Publikasikan.</p>
+  <p class="teks-alur">Interaksi: Klik peta atau "Gunakan GPS Saat Ini" untuk menentukan koordinat. Ikon tong sampah menghapus foto. "Publikasikan Postingan" menyimpan lalu menutup modal.</p>
+</section>
+
+<section class="layar latar-modal" data-nama="8 Modal Buat Laporan (form)">
+  <article class="modal modal-lebar"><button class="tombol-tutup pakai-ikon ik-tutup"></button><h3 class="judul-modal">Buat Postingan Keluhan — Kota Palangka Raya</h3><p class="teks-kecil">Dipublikasikan atas nama Warga Palangka Raya (@wargapky) secara terbuka tanpa keterikatan SLA instansi.</p><small class="label-form kiri">Domain Permasalahan</small><small class="label-form kanan">Tingkat Dampak</small><p class="kolom-input kiri">Infrastruktur Jalan &amp; Trotoar ▾</p><p class="kolom-input kanan">Sedang ▾</p><small class="label-form penuh">Judul Keluhan (0/140)</small><p class="kolom-input penuh">Contoh: Drainase meluap di kawasan Flamboyan Bawah</p><small class="label-form penuh area">Deskripsi Observasi Lapangan (0/2000)</small><p class="kolom-input penuh area">Ceritakan kondisi objektif di lokasi dan dampaknya bagi warga sekitar...</p><small class="label-form kiri">Alamat / Penanda Lokasi</small><small class="label-form kanan">Kecamatan di Palangka Raya</small><p class="kolom-input kiri">Contoh: Jl. Mahir Mahar KM 6</p><p class="kolom-input kanan">Contoh: Pahandut / Jekan Raya / Sabangau</p><small class="label-form penuh">Tag Pencarian (pisahkan dengan koma, maksimal 6)</small><p class="kolom-input penuh">contoh: drainase, jalan-berlubang, banjir</p><small class="label-form penuh">Lampiran Foto Dokumentasi (2/4)</small><button class="tombol-contoh kiri">+ Foto Drainase Meluap</button><button class="tombol-contoh kanan">+ Foto Jalan Berlubang</button><p class="kolom-input input-url">Tempel URL gambar (https://...) lalu klik Tambah</p><button class="tombol-tambah pakai-ikon ik-foto">Tambah</button><img class="foto-lampiran foto-a" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22168%22%20height%3D%22126%22%20viewBox%3D%220%200%20168%20126%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%22167%22%20height%3D%22125%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L168%20126M168%200L0%20126%22%20stroke%3D%22%23374151%22/%3E%3Crect%20x%3D%2252.4%22%20y%3D%2250.0%22%20width%3D%2263.2%22%20height%3D%2226%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23374151%22/%3E%3Ctext%20x%3D%2284.0%22%20y%3D%2267.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2212%22%20fill%3D%22%23374151%22%3EFoto%201%3C/text%3E%3C/svg%3E" alt="Foto 1" width="168" height="126"><img class="foto-lampiran foto-b" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22168%22%20height%3D%22126%22%20viewBox%3D%220%200%20168%20126%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%22167%22%20height%3D%22125%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L168%20126M168%200L0%20126%22%20stroke%3D%22%23374151%22/%3E%3Crect%20x%3D%2252.4%22%20y%3D%2250.0%22%20width%3D%2263.2%22%20height%3D%2226%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23374151%22/%3E%3Ctext%20x%3D%2284.0%22%20y%3D%2267.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2212%22%20fill%3D%22%23374151%22%3EFoto%202%3C/text%3E%3C/svg%3E" alt="Foto 2" width="168" height="126"><button class="hapus-a">Hapus</button><button class="hapus-b">Hapus</button><small class="label-form label-pin">Pin Geolokasi  -2.213600, 113.910800</small><button class="tombol-gps pakai-ikon ik-gps">Gunakan GPS Saat Ini</button><img class="peta-pin" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22720%22%20height%3D%22200%22%20viewBox%3D%220%200%20720%20200%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%22719%22%20height%3D%22199%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L720%20200M720%200L0%20200%22%20stroke%3D%22%23374151%22/%3E%3Crect%20x%3D%22285.2%22%20y%3D%2287.0%22%20width%3D%22149.6%22%20height%3D%2226%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23374151%22/%3E%3Ctext%20x%3D%22360.0%22%20y%3D%22104.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2212%22%20fill%3D%22%23374151%22%3EPeta%20OpenStreetMap%3C/text%3E%3C/svg%3E" alt="Peta OpenStreetMap" width="720" height="200"><small class="teks-kecil">Klik peta Kota Palangka Raya untuk menentukan koordinat</small><button class="tombol-batal">Batal</button><button class="tombol-kirim">Publikasikan Postingan</button></article>
+</section>
+
+<section class="penjelasan-halaman" id="detail-tamu">
+  <h2 class="judul-penjelasan">9. Modal Detail Laporan (belum masuk)</h2>
+  <p class="teks-fungsi">Fungsi: Membaca satu laporan secara lengkap beserta galeri dan riwayat validasi.</p>
+  <p class="teks-elemen">Elemen utama: penulis, galeri foto, deskripsi, lokasi, dampak, tag, bilah validasi.</p>
+  <p class="teks-alur">Interaksi: Panah dan thumbnail mengganti foto. "Masuk untuk Mulai Validasi" membuka login Google. Nama penulis membuka layar 14.</p>
+</section>
+
+<section class="layar latar-modal" data-nama="9 Modal Detail Laporan (belum masuk)">
+  <article class="modal modal-detail"><button class="tombol-tutup pakai-ikon ik-tutup"></button><img class="avatar-penulis" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Ccircle%20cx%3D%2220.0%22%20cy%3D%2220.0%22%20r%3D%2219.5%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M5.859999999999999%205.859999999999999L34.14%2034.14M34.14%205.859999999999999L5.859999999999999%2034.14%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E" alt="Avatar" width="40" height="40"><strong class="nama-penulis">Warga Palangka Raya  @wargapky</strong><small class="info-posting">31 Des 2026 · 08:30 WIB</small><small class="meta-laporan">Sanitasi &amp; Drainase · Kec. Pahandut · Dilaporkan</small><h3 class="judul-modal">Luapan drainase dan genangan di kawasan Flamboyan Bawah saat hujan deras</h3><img class="foto-utama" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22624%22%20height%3D%22390%22%20viewBox%3D%220%200%20624%20390%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%22623%22%20height%3D%22389%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L624%20390M624%200L0%20390%22%20stroke%3D%22%23374151%22/%3E%3Crect%20x%3D%22240.8%22%20y%3D%22182.0%22%20width%3D%22142.4%22%20height%3D%2226%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23374151%22/%3E%3Ctext%20x%3D%22312.0%22%20y%3D%22199.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2212%22%20fill%3D%22%23374151%22%3EGaleri%20foto%201%20/%202%3C/text%3E%3C/svg%3E" alt="Galeri foto 1 / 2" width="624" height="390"><button class="geser-kiri pakai-ikon ik-kiri"></button><button class="geser-kanan pakai-ikon ik-kanan"></button><small class="hitung-foto">1 / 2</small><img class="mini-a" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22150%22%20height%3D%22112%22%20viewBox%3D%220%200%20150%20112%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%22149%22%20height%3D%22111%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L150%20112M150%200L0%20112%22%20stroke%3D%22%23374151%22/%3E%3Crect%20x%3D%2261.4%22%20y%3D%2243.0%22%20width%3D%2227.2%22%20height%3D%2226%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23374151%22/%3E%3Ctext%20x%3D%2275.0%22%20y%3D%2260.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2212%22%20fill%3D%22%23374151%22%3E1%3C/text%3E%3C/svg%3E" alt="1" width="150" height="112"><img class="mini-b" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22150%22%20height%3D%22112%22%20viewBox%3D%220%200%20150%20112%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%22149%22%20height%3D%22111%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L150%20112M150%200L0%20112%22%20stroke%3D%22%23374151%22/%3E%3Crect%20x%3D%2261.4%22%20y%3D%2243.0%22%20width%3D%2227.2%22%20height%3D%2226%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23374151%22/%3E%3Ctext%20x%3D%2275.0%22%20y%3D%2260.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2212%22%20fill%3D%22%23374151%22%3E2%3C/text%3E%3C/svg%3E" alt="2" width="150" height="112"><p class="deskripsi-laporan">Setiap curah hujan tinggi mengguyur Kota Palangka Raya, saluran drainase menuju Sungai Kahayan di kawasan Flamboyan Bawah dan tepi Jl. Ahmad Yani kerap meluap karena sedimentasi serta sampah plastik. Genangan setinggi 20–30 cm merendam badan jalan dan menghambat aktivitas warga maupun pedagang pasar.</p><p class="info-detail info-a">Lokasi &amp; Koordinat
+Kawasan Flamboyan Bawah &amp; Jl. Ahmad Yani, tepi Sungai Kahayan
+-2.207840, 113.928650</p><p class="info-detail info-b">Tingkat Dampak
+Kritis
+Independen · Tanpa SLA</p><p class="info-detail info-c">Tag Klasifikasi
+#flamboyan-bawah
+#drainase
+#banjir-palangkaraya</p><h4 class="subjudul-kartu judul-validasi">Validasi Komunitas</h4><small class="jumlah-validasi">0 / 3 konfirmasi</small><i class="jalur-bar"></i><p class="teks-kecil">Butuh 3 konfirmasi lagi untuk status Terverifikasi Komunitas.</p><button class="tombol-validasi pakai-ikon ik-masuk">Masuk untuk Mulai Validasi</button><small class="label-riwayat">Riwayat Validasi (0)</small><p class="teks-kecil">Belum ada catatan validasi komunitas pada laporan ini.</p></article>
+</section>
+
+<section class="penjelasan-halaman" id="detail-validasi">
+  <h2 class="judul-penjelasan">10. Modal Detail: form validasi (pembuat laporan)</h2>
+  <p class="teks-fungsi">Fungsi: Mengirim konfirmasi lapangan. Juga menampilkan aksi khusus pembuat postingan.</p>
+  <p class="teks-elemen">Elemen utama: kolom catatan (opsional, 300 karakter), Batal, Kirim Konfirmasi, riwayat, Arsipkan.</p>
+  <p class="teks-alur">Interaksi: "Mulai Validasi Laporan" memunculkan form ini. "Arsipkan Laporan" hanya untuk pembuat laporan.</p>
+</section>
+
+<section class="layar latar-modal" data-nama="10 Modal Detail: form validasi (pembuat laporan)">
+  <article class="modal modal-detail"><button class="tombol-tutup pakai-ikon ik-tutup"></button><img class="avatar-penulis" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Ccircle%20cx%3D%2220.0%22%20cy%3D%2220.0%22%20r%3D%2219.5%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M5.859999999999999%205.859999999999999L34.14%2034.14M34.14%205.859999999999999L5.859999999999999%2034.14%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E" alt="Avatar" width="40" height="40"><strong class="nama-penulis">Warga Palangka Raya  @wargapky</strong><small class="info-posting">31 Des 2026 · 08:30 WIB</small><small class="meta-laporan">Sanitasi &amp; Drainase · Kec. Pahandut · Dilaporkan</small><h3 class="judul-modal">Luapan drainase dan genangan di kawasan Flamboyan Bawah saat hujan deras</h3><img class="foto-utama" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22624%22%20height%3D%22390%22%20viewBox%3D%220%200%20624%20390%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%22623%22%20height%3D%22389%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L624%20390M624%200L0%20390%22%20stroke%3D%22%23374151%22/%3E%3Crect%20x%3D%22240.8%22%20y%3D%22182.0%22%20width%3D%22142.4%22%20height%3D%2226%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23374151%22/%3E%3Ctext%20x%3D%22312.0%22%20y%3D%22199.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2212%22%20fill%3D%22%23374151%22%3EGaleri%20foto%201%20/%202%3C/text%3E%3C/svg%3E" alt="Galeri foto 1 / 2" width="624" height="390"><button class="geser-kiri pakai-ikon ik-kiri"></button><button class="geser-kanan pakai-ikon ik-kanan"></button><small class="hitung-foto">1 / 2</small><img class="mini-a" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22150%22%20height%3D%22112%22%20viewBox%3D%220%200%20150%20112%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%22149%22%20height%3D%22111%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L150%20112M150%200L0%20112%22%20stroke%3D%22%23374151%22/%3E%3Crect%20x%3D%2261.4%22%20y%3D%2243.0%22%20width%3D%2227.2%22%20height%3D%2226%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23374151%22/%3E%3Ctext%20x%3D%2275.0%22%20y%3D%2260.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2212%22%20fill%3D%22%23374151%22%3E1%3C/text%3E%3C/svg%3E" alt="1" width="150" height="112"><img class="mini-b" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22150%22%20height%3D%22112%22%20viewBox%3D%220%200%20150%20112%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%22149%22%20height%3D%22111%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L150%20112M150%200L0%20112%22%20stroke%3D%22%23374151%22/%3E%3Crect%20x%3D%2261.4%22%20y%3D%2243.0%22%20width%3D%2227.2%22%20height%3D%2226%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23374151%22/%3E%3Ctext%20x%3D%2275.0%22%20y%3D%2260.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2212%22%20fill%3D%22%23374151%22%3E2%3C/text%3E%3C/svg%3E" alt="2" width="150" height="112"><p class="deskripsi-laporan">Setiap curah hujan tinggi mengguyur Kota Palangka Raya, saluran drainase menuju Sungai Kahayan di kawasan Flamboyan Bawah dan tepi Jl. Ahmad Yani kerap meluap karena sedimentasi serta sampah plastik. Genangan setinggi 20–30 cm merendam badan jalan dan menghambat aktivitas warga maupun pedagang pasar.</p><p class="info-detail info-a">Lokasi &amp; Koordinat
+Kawasan Flamboyan Bawah &amp; Jl. Ahmad Yani, tepi Sungai Kahayan
+-2.207840, 113.928650</p><p class="info-detail info-b">Tingkat Dampak
+Kritis
+Independen · Tanpa SLA</p><p class="info-detail info-c">Tag Klasifikasi
+#flamboyan-bawah
+#drainase
+#banjir-palangkaraya</p><h4 class="subjudul-kartu judul-validasi">Validasi Komunitas</h4><small class="jumlah-validasi">1 / 3 konfirmasi</small><i class="jalur-bar"></i><i class="isi-bar" style="width:33%"></i><p class="teks-kecil">Butuh 2 konfirmasi lagi untuk status Terverifikasi Komunitas.</p><button class="tombol-validasi pakai-ikon ik-cek">Mulai Validasi Laporan (tombol sebelum form dibuka)</button><p class="kolom-input area catatan">Tambahkan catatan observasi lapangan Anda (opsional, maks. 300 karakter)...</p><button class="tombol-batal">Batal</button><button class="tombol-kirim pakai-ikon ik-cek">Kirim Konfirmasi</button><small class="label-riwayat">Riwayat Validasi (1)</small><p class="baris-riwayat">Kontributor A  @kontributor_a · 31 Des 2026 · 09:00 WIB
+Catatan contoh: genangan masih ada.</p><small class="catatan-pemilik">Anda pembuat postingan ini.</small><button class="tombol-arsip pakai-ikon ik-arsip">Arsipkan Laporan</button></article>
+</section>
+
+<section class="penjelasan-halaman" id="detail-terverifikasi">
+  <h2 class="judul-penjelasan">11. Modal Detail: sudah divalidasi</h2>
+  <p class="teks-fungsi">Fungsi: Keadaan setelah 3 konfirmasi: status menjadi Terverifikasi Komunitas.</p>
+  <p class="teks-elemen">Elemen utama: bilah penuh, pesan sudah konfirmasi, 3 riwayat.</p>
+  <p class="teks-alur">Interaksi: Tombol validasi hilang bagi pengguna yang sudah konfirmasi.</p>
+</section>
+
+<section class="layar latar-modal" data-nama="11 Modal Detail: sudah divalidasi">
+  <article class="modal modal-detail"><button class="tombol-tutup pakai-ikon ik-tutup"></button><img class="avatar-penulis" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%3E%3Ccircle%20cx%3D%2220.0%22%20cy%3D%2220.0%22%20r%3D%2219.5%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M5.859999999999999%205.859999999999999L34.14%2034.14M34.14%205.859999999999999L5.859999999999999%2034.14%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E" alt="Avatar" width="40" height="40"><strong class="nama-penulis">Warga Palangka Raya  @wargapky</strong><small class="info-posting">31 Des 2026 · 08:30 WIB</small><small class="meta-laporan">Sanitasi &amp; Drainase · Kec. Pahandut · Terverifikasi Komunitas</small><h3 class="judul-modal">Luapan drainase dan genangan di kawasan Flamboyan Bawah saat hujan deras</h3><img class="foto-utama" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22624%22%20height%3D%22390%22%20viewBox%3D%220%200%20624%20390%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%22623%22%20height%3D%22389%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L624%20390M624%200L0%20390%22%20stroke%3D%22%23374151%22/%3E%3Crect%20x%3D%22240.8%22%20y%3D%22182.0%22%20width%3D%22142.4%22%20height%3D%2226%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23374151%22/%3E%3Ctext%20x%3D%22312.0%22%20y%3D%22199.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2212%22%20fill%3D%22%23374151%22%3EGaleri%20foto%201%20/%202%3C/text%3E%3C/svg%3E" alt="Galeri foto 1 / 2" width="624" height="390"><button class="geser-kiri pakai-ikon ik-kiri"></button><button class="geser-kanan pakai-ikon ik-kanan"></button><small class="hitung-foto">1 / 2</small><img class="mini-a" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22150%22%20height%3D%22112%22%20viewBox%3D%220%200%20150%20112%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%22149%22%20height%3D%22111%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L150%20112M150%200L0%20112%22%20stroke%3D%22%23374151%22/%3E%3Crect%20x%3D%2261.4%22%20y%3D%2243.0%22%20width%3D%2227.2%22%20height%3D%2226%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23374151%22/%3E%3Ctext%20x%3D%2275.0%22%20y%3D%2260.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2212%22%20fill%3D%22%23374151%22%3E1%3C/text%3E%3C/svg%3E" alt="1" width="150" height="112"><img class="mini-b" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22150%22%20height%3D%22112%22%20viewBox%3D%220%200%20150%20112%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%22149%22%20height%3D%22111%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M0%200L150%20112M150%200L0%20112%22%20stroke%3D%22%23374151%22/%3E%3Crect%20x%3D%2261.4%22%20y%3D%2243.0%22%20width%3D%2227.2%22%20height%3D%2226%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23374151%22/%3E%3Ctext%20x%3D%2275.0%22%20y%3D%2260.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%2212%22%20fill%3D%22%23374151%22%3E2%3C/text%3E%3C/svg%3E" alt="2" width="150" height="112"><p class="deskripsi-laporan">Setiap curah hujan tinggi mengguyur Kota Palangka Raya, saluran drainase menuju Sungai Kahayan di kawasan Flamboyan Bawah dan tepi Jl. Ahmad Yani kerap meluap karena sedimentasi serta sampah plastik. Genangan setinggi 20–30 cm merendam badan jalan dan menghambat aktivitas warga maupun pedagang pasar.</p><p class="info-detail info-a">Lokasi &amp; Koordinat
+Kawasan Flamboyan Bawah &amp; Jl. Ahmad Yani, tepi Sungai Kahayan
+-2.207840, 113.928650</p><p class="info-detail info-b">Tingkat Dampak
+Kritis
+Independen · Tanpa SLA</p><p class="info-detail info-c">Tag Klasifikasi
+#flamboyan-bawah
+#drainase
+#banjir-palangkaraya</p><h4 class="subjudul-kartu judul-validasi">Validasi Komunitas</h4><small class="jumlah-validasi">3 / 3 konfirmasi</small><i class="jalur-bar"></i><i class="isi-bar" style="width:100%"></i><p class="teks-kecil">Terverifikasi oleh minimal 3 kontributor independen.</p><strong class="teks-tebal">Anda sudah mencatat konfirmasi lapangan untuk laporan ini.</strong><small class="label-riwayat">Riwayat Validasi (3)</small><p class="baris-riwayat">Kontributor A  @kontributor_a · 31 Des 2026 · 09:00 WIB</p><p class="baris-riwayat">Kontributor B  @kontributor_b · 31 Des 2026 · 09:01 WIB</p><p class="baris-riwayat">Kontributor C  @kontributor_c · 31 Des 2026 · 09:02 WIB</p></article>
+</section>
+
+<section class="penjelasan-halaman" id="profil">
+  <h2 class="judul-penjelasan">12. Modal Profil sendiri</h2>
+  <p class="teks-fungsi">Fungsi: Melihat identitas dan riwayat laporan milik sendiri.</p>
+  <p class="teks-elemen">Elemen utama: avatar, nama, handle, bio, tanggal bergabung, daftar postingan.</p>
+  <p class="teks-alur">Interaksi: "Edit Profil" membuka layar 13. Item riwayat membuka detail laporan.</p>
+</section>
+
+<section class="layar latar-modal" data-nama="12 Modal Profil sendiri">
+  <article class="modal modal-profil"><button class="tombol-tutup pakai-ikon ik-tutup"></button><h3 class="judul-modal">Profil Akun Kontributor</h3><p class="teks-kecil">Identitas publik dan riwayat postingan keluhan kontributor.</p><img class="avatar-profil" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2256%22%20height%3D%2256%22%20viewBox%3D%220%200%2056%2056%22%3E%3Ccircle%20cx%3D%2228.0%22%20cy%3D%2228.0%22%20r%3D%2227.5%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M8.203999999999999%208.203999999999999L47.796%2047.796M47.796%208.203999999999999L8.203999999999999%2047.796%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E" alt="Avatar" width="56" height="56"><strong class="nama-profil">Warga Palangka Raya</strong><small class="handle-profil">@wargapky</small><button class="tombol-edit pakai-ikon ik-edit">Edit Profil</button><p class="bio-profil">Kontributor informasi publik Kota Palangka Raya.</p><small class="info-gabung">Bergabung Desember 2026 · 2 laporan dipublikasikan</small><small class="label-riwayat">Riwayat Postingan (2)</small><button class="item-riwayat">Sanitasi · 31 Des 2026 · 08:30 WIB
+Luapan drainase dan genangan di kawasan Flamboyan Bawah sa…
+Kec. Pahandut · 2 foto · 0 konfirmasi</button><button class="item-riwayat">Infrastruktur · 31 Des 2026 · 08:30 WIB
+Aspal berlubang dan bahu jalan tergerus di ruas Jl. Mahir …
+Kec. Jekan Raya · 2 foto · 0 konfirmasi</button></article>
+</section>
+
+<section class="penjelasan-halaman" id="profil-edit">
+  <h2 class="judul-penjelasan">13. Modal Profil: edit</h2>
+  <p class="teks-fungsi">Fungsi: Mengubah nama tampilan, handle, dan bio.</p>
+  <p class="teks-elemen">Elemen utama: 3 kolom isian, Batal, Simpan Profil.</p>
+  <p class="teks-alur">Interaksi: "Simpan Profil" memperbarui profil lalu kembali ke layar 12.</p>
+</section>
+
+<section class="layar latar-modal" data-nama="13 Modal Profil: edit">
+  <article class="modal modal-profil"><button class="tombol-tutup pakai-ikon ik-tutup"></button><h3 class="judul-modal">Profil Akun Kontributor</h3><p class="teks-kecil">Identitas publik dan riwayat postingan keluhan kontributor.</p><img class="avatar-profil" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2256%22%20height%3D%2256%22%20viewBox%3D%220%200%2056%2056%22%3E%3Ccircle%20cx%3D%2228.0%22%20cy%3D%2228.0%22%20r%3D%2227.5%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M8.203999999999999%208.203999999999999L47.796%2047.796M47.796%208.203999999999999L8.203999999999999%2047.796%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E" alt="Avatar" width="56" height="56"><strong class="nama-profil">Warga Palangka Raya</strong><small class="handle-profil">@wargapky</small><small class="label-form penuh">Nama Tampilan</small><p class="kolom-input penuh">Warga Palangka Raya</p><small class="label-form penuh">Handle (@username)</small><p class="kolom-input penuh">@wargapky</p><small class="label-form penuh area">Bio Singkat</small><p class="kolom-input penuh area">Kontributor informasi publik Kota Palangka Raya.</p><button class="tombol-batal">Batal</button><button class="tombol-kirim">Simpan Profil</button><small class="label-riwayat">Riwayat Postingan (2)</small><button class="item-riwayat">Sanitasi · 31 Des 2026 · 08:30 WIB
+Luapan drainase dan genangan di kawasan Flamboyan Bawah sa…
+Kec. Pahandut · 2 foto · 0 konfirmasi</button><button class="item-riwayat">Infrastruktur · 31 Des 2026 · 08:30 WIB
+Aspal berlubang dan bahu jalan tergerus di ruas Jl. Mahir …
+Kec. Jekan Raya · 2 foto · 0 konfirmasi</button></article>
+</section>
+
+<section class="penjelasan-halaman" id="profil-lain">
+  <h2 class="judul-penjelasan">14. Modal Profil orang lain</h2>
+  <p class="teks-fungsi">Fungsi: Melihat profil penulis laporan. Contoh ini belum punya postingan.</p>
+  <p class="teks-elemen">Elemen utama: sama seperti layar 12, tanpa tombol edit, dengan pesan riwayat kosong.</p>
+  <p class="teks-alur">Interaksi: Saat profil dimuat, isi modal diganti kerangka abu-abu.</p>
+</section>
+
+<section class="layar latar-modal" data-nama="14 Modal Profil orang lain">
+  <article class="modal modal-profil"><button class="tombol-tutup pakai-ikon ik-tutup"></button><h3 class="judul-modal">Profil Akun Kontributor</h3><p class="teks-kecil">Identitas publik dan riwayat postingan keluhan kontributor.</p><img class="avatar-profil" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2256%22%20height%3D%2256%22%20viewBox%3D%220%200%2056%2056%22%3E%3Ccircle%20cx%3D%2228.0%22%20cy%3D%2228.0%22%20r%3D%2227.5%22%20fill%3D%22%23D1D5DB%22%20stroke%3D%22%23374151%22/%3E%3Cpath%20d%3D%22M8.203999999999999%208.203999999999999L47.796%2047.796M47.796%208.203999999999999L8.203999999999999%2047.796%22%20stroke%3D%22%23374151%22/%3E%3C/svg%3E" alt="Avatar" width="56" height="56"><strong class="nama-profil">Kontributor B</strong><small class="handle-profil">@kontributor_b</small><p class="bio-profil">Kontributor informasi publik Kota Palangka Raya.</p><small class="info-gabung">Bergabung Kontributor Aktif · 0 laporan dipublikasikan</small><small class="label-riwayat">Riwayat Postingan (0)</small><p class="teks-kecil">Belum ada laporan keluhan yang dipublikasikan oleh akun ini.</p><p class="kerangka-muat">Keadaan memuat profil</p></article>
+</section>
+
+<section class="penjelasan-halaman" id="notifikasi">
+  <h2 class="judul-penjelasan">15. Notifikasi (toast)</h2>
+  <p class="teks-fungsi">Fungsi: Umpan balik singkat di pojok kanan atas setelah sebuah aksi.</p>
+  <p class="teks-elemen">Elemen utama: pesan berhasil, galat, dan info.</p>
+  <p class="teks-alur">Interaksi: Muncul otomatis lalu hilang sendiri.</p>
+</section>
+
+<section class="layar halaman" data-nama="15 Notifikasi (toast)">
+  <p class="notifikasi">Berhasil masuk ke akun kontributor.</p>
+  <p class="notifikasi">Anda telah keluar dari akun.</p>
+  <p class="notifikasi">2 laporan berbasis berita Kota Palangka Raya siap ditampilkan.</p>
+  <p class="notifikasi">Laporan publik Kota Palangka Raya berhasil dipublikasikan.</p>
+  <p class="notifikasi">Konfirmasi lapangan Anda berhasil dicatat.</p>
+  <p class="notifikasi">Laporan ditandai selesai dipantau / diarsipkan.</p>
+  <p class="notifikasi">Profil kontributor berhasil diperbarui.</p>
+  <p class="notifikasi">Koordinat GPS perangkat berhasil diambil.</p>
+  <p class="notifikasi">Izin lokasi ditolak atau GPS tidak tersedia.</p>
+  <p class="notifikasi">Maksimal 4 foto per laporan.</p>
+  <p class="notifikasi">Foto tersebut sudah dilampirkan.</p>
+  <p class="notifikasi">Silakan masuk terlebih dahulu untuk memulai kontribusi.</p>
+</section>
+
+<section class="penjelasan-halaman" id="galat">
+  <h2 class="judul-penjelasan">16. Halaman Gangguan</h2>
+  <p class="teks-fungsi">Fungsi: Layar pengganti bila aplikasi mengalami galat saat memuat data.</p>
+  <p class="teks-elemen">Elemen utama: judul, penjelasan, pesan teknis, tombol muat ulang.</p>
+  <p class="teks-alur">Interaksi: "Muat Ulang Aplikasi" memuat ulang halaman.</p>
+</section>
+
+<section class="layar latar-modal" data-nama="16 Halaman Gangguan">
+  <article class="modal modal-sempit"><h3 class="judul-modal">Gangguan Sinkronisasi Data</h3><p class="teks-kecil">Sistem mendeteksi kesalahan saat membaca atau menulis data ke pusat informasi publik.</p><pre class="kode-skema">[pesan kesalahan]</pre><button class="tombol-utama">Muat Ulang Aplikasi</button></article>
+</section>
+
+</body>
+</html>
